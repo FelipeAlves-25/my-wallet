@@ -28,7 +28,7 @@ Uma aplicação web simples construída com **FastAPI** no back-end e renderiza�
 2. **Instale as dependências e inicie o servidor de desenvolvimento:**
    ```bash
    uv sync
-   uvicorn src.main:app --reload
+   uv run uvicorn src.main:app --reload
    ```
 
 3. **Acesse no navegador:**
