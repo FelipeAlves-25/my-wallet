@@ -1,30 +1,47 @@
 <!DOCTYPE html>
+
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Wallet</title>
-
-    <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-    <div class="container">
-        <header class="menu">
-
-        </header>
-        <main>
-            <div id="app-board">
-                <div id="details">
-
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width; initial-scale=1.0">
+        <title>My Wallet</title>
+        <link rel="stylesheet" href="{{ url_for('assets', path='style.css') }}">
+    </head>
+    <body>
+        <div class="container">
+            <header class="menu-box">
+                <h1 class="page-title">My Wallet</h1>
+            </header>
+            <main>
+              <div class="app-box">
+                <div class="frame-box view-menu">
+                  <button class="view-options">Geral</button>
+                  <button class="view-options">Entradas/Saídas</button>
+                  <button class="view-options">Investimentos</button>
                 </div>
-                <div id="dashboard">
-
+                <div class="frame-box data-viewer">
+                  <div class="graph-view"><span class="maintenance-msg">Em breve gráficos!</span></div>
+                  <div class="data-view">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Nome</th>
+                          <th>Quantidade</th>
+                          <th>Data</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for value in values_db %}
+                        <tr><td>{{ value["name"] }}</td><td>{{ value["qtd"] }}</td><td>{{ value["date"] }}</td></tr>
+                        {% else %}
+                        <tr><td colspan="3"><span>Nenhum dado adicionado.</span></td></tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-            </div>
-        </main>
-        <footer>
-            <p>Criado por Felipe Alves</p>
-        </footer>
-    </div>
-</body>
+              </div>
+            </main>
+        </div>
+    </body>
 </html>
