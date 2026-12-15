@@ -69,6 +69,7 @@ main {
   padding: 10px;
   background-color: var(--color-4);
   cursor: pointer;
+  color: white;
 }
 
 .data-viewer {
@@ -114,4 +115,4 @@ main {
 
 .data-table td {
   text-align: center; 
-
+}

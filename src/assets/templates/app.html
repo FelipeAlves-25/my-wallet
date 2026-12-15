@@ -5,7 +5,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width; initial-scale=1.0">
         <title>My Wallet</title>
-        <link rel="stylesheet" href="{{ url_for('assets', path='style.css') }}">
+        <link rel="stylesheet" href="{{ url_for('assets', path='styles/style.css') }}">
     </head>
     <body>
         <div class="container">
@@ -15,9 +15,9 @@
             <main>
               <div class="app-box">
                 <div class="frame-box view-menu">
-                  <button class="view-options">Geral</button>
-                  <button class="view-options">Entradas/Saídas</button>
-                  <button class="view-options">Investimentos</button>
+                  <button class="view-options" id="app-general-button">Geral</button>
+                  <button class="view-options" id="app-io-button">Entradas/Saídas</button>
+                  <button class="view-options" id="app-investment-button">Investimentos</button>
                 </div>
                 <div class="frame-box data-viewer">
                   <div class="graph-view"><span class="maintenance-msg">Em breve gráficos!</span></div>
@@ -43,5 +43,6 @@
               </div>
             </main>
         </div>
+        <script src="{{ url_for('assets', path='js/main.js') }}"></script>
     </body>
 </html>
